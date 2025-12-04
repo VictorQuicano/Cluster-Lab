@@ -1,0 +1,11 @@
+---
+- name: Apagar computadoras definidas en hosts.ini
+  hosts: all        # Puedes cambiarlo por un grupo específico
+  become: yes
+  gather_facts: no
+
+  tasks:
+    - name: Apagar el sistema
+      ansible.builtin.command: /sbin/shutdown -h now "Apagado vía Ansible"
+      async: 0
+      poll: 0
